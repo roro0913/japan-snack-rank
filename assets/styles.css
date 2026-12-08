@@ -356,6 +356,8 @@ img{max-width:100%}
 .btn-primary{flex:1; border:0; background:#241813; color:#FFF4E8; padding:12px; border-radius:12px; font-size:12.5px; font-weight:900; cursor:pointer}
 .btn-quiet{border:1px solid #E5D2C0; background:#fff; color:#7A5F4E; padding:0 13px; border-radius:12px; font-size:11.5px; font-weight:800; cursor:pointer}
 body.drawer-open{overflow:hidden}
+body.drawer-open .fab{opacity:0; pointer-events:none}
+.fab{transition:transform .15s, opacity .18s}
 
 /* ---------- toast ---------- */
 .toast{
