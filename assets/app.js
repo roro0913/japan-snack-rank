@@ -267,7 +267,9 @@ function cardHTML(item, theme) {
   const isWish = !!wish[item.id];
   const isTried = !!tried[item.id];
   const pct = Math.round((item.rating / 5) * 100);
-  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(theme.mapQuery)}`;
+  const mapQuery = item.mapQuery || theme.mapQuery;
+  const mapLabel = item.mapLabel || theme.mapLabel;
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
 
   return `
     <article class="card reveal" id="${esc(item.id)}" data-emoji="${theme.emoji}" data-id="${esc(item.id)}">
@@ -307,15 +309,15 @@ function cardHTML(item, theme) {
       </div>
 
       <div class="store-row">
-        <span class="store"><span aria-hidden="true">📍</span><b>매장 찾기</b>${esc(theme.mapQuery)}</span>
-        <a class="map-btn" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer">${esc(theme.mapLabel)} ↗</a>
+        <span class="store"><span aria-hidden="true">📍</span><b>매장 찾기</b>${esc(mapQuery)}</span>
+        <a class="map-btn" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer">${esc(mapLabel)} ↗</a>
       </div>
 
       <div class="card-foot">
         <span class="forwho">이런 사람에게 · ${esc(item.forWho)}</span>
         <div class="card-actions">
-          <button class="mark wish" type="button" aria-pressed="${isWish}" data-wish="${esc(item.id)}" aria-label="${esc(item.name)} 찜하기">♡ 찜</button>
-          <button class="mark tried" type="button" aria-pressed="${isTried}" data-tried="${esc(item.id)}" aria-label="${esc(item.name)} 먹어봄 표시">✅ 먹어봄</button>
+          <button class="mark wish" type="button" aria-pressed="${isWish}" data-wish="${esc(item.id)}" aria-label="${esc(item.name)} 찜하기">${isWish ? "✓ 찜" : "♡ 찜"}</button>
+          <button class="mark tried" type="button" aria-pressed="${isTried}" data-tried="${esc(item.id)}" aria-label="${esc(item.name)} 먹어봄 표시">${isTried ? "✓ 먹어봄" : "✅ 먹어봄"}</button>
           <a class="source" href="${esc(item.source.url)}" target="_blank" rel="noopener noreferrer">출처</a>
         </div>
       </div>
