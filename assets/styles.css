@@ -139,6 +139,7 @@ img{max-width:100%}
   transition:background .16s, border-color .16s, color .16s;
 }
 .quick[aria-pressed="true"]{background:#FFE6DD; border-color:#F0B48C; color:#A8241A}
+.quick-tag{font-size:8.5px; font-weight:900; letter-spacing:.06em; background:#1D4E86; color:#fff; border-radius:3px; padding:1px 3px}
 .quick-n{font-size:10px; background:#F2E5D8; border-radius:999px; padding:1px 5px; min-width:16px; text-align:center}
 .quick[aria-pressed="true"] .quick-n{background:#fff}
 
@@ -198,6 +199,7 @@ img{max-width:100%}
 .badges{display:flex; gap:4px; flex-wrap:wrap; margin-bottom:4px}
 .badge{display:inline-flex; align-items:center; gap:3px; font-size:9.5px; font-weight:900; line-height:1.2; letter-spacing:.01em; padding:3px 6px; border-radius:6px}
 .badge.new{background:#E4F0FF; color:#1D4E86}
+.badge-tag{font-size:8px; font-weight:900; letter-spacing:.08em; background:#1D4E86; color:#fff; border-radius:3px; padding:1px 3px; line-height:1.2}
 .badge.staple{background:#FFF3D8; color:#8A5A06}
 .badge.hot{background:#FFE6DE; color:#B93A12}
 

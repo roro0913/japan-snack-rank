@@ -88,13 +88,14 @@ function priceHTML(item, small) {
 }
 
 const BADGES = {
-  new: { icon: "🆕", label: "겨울 신상", cls: "new" },
+  new: { icon: "", label: "겨울 신상", tag: "NEW", cls: "new" },
   staple: { icon: "🏆", label: "필수템", cls: "staple" },
   hot: { icon: "🔥", label: "품절주의", cls: "hot" }
 };
 
 function badgesHTML(item) {
-  let html = `<span class="badge ${BADGES[item.status].cls}"><span aria-hidden="true">${BADGES[item.status].icon}</span>${BADGES[item.status].label}</span>`;
+  const b = BADGES[item.status];
+  let html = `<span class="badge ${b.cls}">${b.tag ? `<b class="badge-tag">${b.tag}</b>` : `<span aria-hidden="true">${b.icon}</span>`}${b.label}</span>`;
   if (item.hot) {
     html += `<span class="badge hot"><span aria-hidden="true">${BADGES.hot.icon}</span>${BADGES.hot.label}</span>`;
   }
@@ -134,7 +135,7 @@ function renderQuickFilters() {
   const newN = allItems().filter(({ item }) => item.status === "new").length;
   const stapleN = total - newN;
   wrap.innerHTML = `
-    <button class="quick" type="button" data-quick="new" aria-pressed="${state.onlyNew}">🆕 신상만 <span class="quick-n">${newN}</span></button>
+    <button class="quick" type="button" data-quick="new" aria-pressed="${state.onlyNew}"><b class="quick-tag">NEW</b> 신상만 <span class="quick-n">${newN}</span></button>
     <button class="quick" type="button" data-quick="staple" aria-pressed="${state.onlyStaple}">🏆 필수템만 <span class="quick-n">${stapleN}</span></button>
     <button class="quick" type="button" data-quick="under300" aria-pressed="${state.under300}">💸 ¥300 이하</button>
     <button class="quick" type="button" data-quick="wish" aria-pressed="${state.onlyWish}">♡ 찜 <span class="quick-n">${countOf(wish)}</span></button>
